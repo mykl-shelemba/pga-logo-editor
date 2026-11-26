@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--?xml version="1.0" encoding="UTF-8"?-->
+
+<svg
+   width="3000"
+   height="2000"
+   viewBox="0 0 1536 1024"
+   preserveAspectRatio="xMidYMid meet"
+   version="1.1"
+   id="svg6"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <defs
+     id="defs6" />
+  <title
+     id="title1">Premium Gradnja Adria</title>
+  <desc
+     id="desc1">Graphite architectural construction logo</desc>
+  <!-- CRANE -->
+  <g
+     id="crane"
+     transform="matrix(1.2001472,0,0,1.2001472,-170.29102,-90.773931)">
+    <!-- Main upper beam -->
+    <!-- Beam depth -->
+    <path
+       id="crane-beam-depth"
+       fill="#777777"
+       d="m 537,370 508,-187 43.9474,16.30956 L 537,394 Z"
+       style="fill:#717276;fill-opacity:1" />
+    <!-- Vertical column -->
+    <path
+       id="crane-column"
+       d="m 537,370 -97,36 v 380.495 c 32.69628,-4.37059 64.85882,-4.342 97,-1.572 z"
+       style="fill:#292929;fill-opacity:1" />
+    <!-- Vertical lifting cable -->
+    <path
+       style="display:inline;fill:#777777;fill-opacity:1;stroke-width:0.512"
+       d="m 1083.8628,47.242997 v 67.208243 l 70.8087,27.60339 V 83.247411 Z"
+       id="path13"
+       transform="matrix(0.83323112,0,0,0.83323112,141.89178,75.635665)" />
+    <path
+       id="path14"
+       fill="#292929"
+       d="m 373,357 672,-242 v 56 L 373,417 Z"
+       transform="translate(-6.665849e-7)" />
+    <path
+       id="crane-cable"
+       d="m 950,233.747 -13,4.93973 V 435 h 13 z"
+       style="stroke-width:1.03978;fill:#292929;fill-opacity:1" />
+  </g>
+  <!-- SUSPENDED TOP SLAB -->
+  <g
+     id="suspended-slab"
+     transform="matrix(1.2001472,0,0,1.2001472,-170.29102,-90.773931)">
+    <!-- Front face -->
+    <path
+       id="slab-front"
+       fill="#292929"
+       d="m 684,502 266,-72 v 42 l -266,67 z" />
+    <!-- Right face -->
+    <path
+       id="slab-side"
+       fill="#777777"
+       d="m 950,430 220,71 0.2007,38 L 950,472 Z" />
+    <!-- Bottom face -->
+    <path
+       id="slab-bottom"
+       fill="#a6a6a6"
+       d="m 684,551.5 266,-67 220.2007,66.99998 L 1077.8378,574.5 950,531.5 759.97172,570.38045 Z"
+       style="fill:#717276;fill-opacity:1" />
+  </g>
+  <!-- BUILDING -->
+  <g
+     id="building"
+     transform="matrix(1.2001472,0,0,1.2001472,-170.29102,-90.773931)">
+    <!-- Upper floor -->
+    <g
+       id="upper-floor">
+      <path
+         fill="#292929"
+         d="m 559,621 391,-80 v 74 l -391,62 z"
+         id="path1" />
+      <path
+         fill="#777777"
+         d="m 950,541 220,74 v 62 L 950,615 Z"
+         id="path2" />
+    </g>
+    <!-- Middle floor -->
+    <g
+       id="middle-floor">
+      <path
+         fill="#292929"
+         d="m 559,699 391,-58 v 75 l -391,41 z"
+         id="path3" />
+      <path
+         fill="#777777"
+         d="m 950,641 220,53 v 63 L 950,716 Z"
+         id="path4" />
+    </g>
+    <!-- Building foundation -->
+    <g
+       id="foundation">
+      <path
+         id="path5"
+         d="m 950,740 -391,38 v 9.227 c 71.19571,8.7108 142.85967,29.00587 220.552,42.895 59.36955,11.694 115.86204,17.72387 170.448,19.06 z"
+         style="fill:#292929;fill-opacity:1" />
+      <path
+         id="path6"
+         d="m 950,740 v 109.182 c 76.1665,1.86437 148.621,-5.41079 220,-19.187 V 775 Z"
+         style="display:inline;fill:#777777;fill-opacity:1" />
+    </g>
+  </g>
+  <!-- ADRIATIC WAVE -->
+  <g
+     id="adria"
+     transform="matrix(1.2001472,0,0,1.2001472,-170.29102,-69.171279)">
+    <path
+       id="adriatic-wave"
+       fill="#292929"
+       d="m 270.552,852.12158 c 183,-120 330,-54 509,-22 198,39 364,15 534,-36 -200,115 -381,106 -572,70 -198,-43 -307,-74 -471,-12 z" />
+  </g>
+  <metadata
+     id="metadata16">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>Premium Gradnja Adria</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>
