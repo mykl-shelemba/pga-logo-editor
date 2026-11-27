@@ -1,7 +1,7 @@
 <script lang="ts">
   import { frameStroke, rectHeight, rectWidth, roundRadius, stampHeight, stampTextLayout, stampWidth, type StampLettering } from './stamp';
 
-  let { lettering, round, ink }: { lettering: StampLettering; round: boolean; ink: string } = $props();
+  let { lettering, round, ink, doubleRing = false }: { lettering: StampLettering; round: boolean; ink: string; doubleRing?: boolean } = $props();
   let fontRevision = $state(0);
   $effect(() => {
     const { font, weight } = lettering;
@@ -13,14 +13,15 @@
   });
   const layout = $derived.by(() => {
     void fontRevision;
-    return stampTextLayout(lettering, round);
+    return stampTextLayout(lettering, round, doubleRing ? [102, 113] : undefined);
   });
 </script>
 
 <svg class="stamp-frame" class:round viewBox={`-${stampWidth / 2} -${stampHeight / 2} ${stampWidth} ${stampHeight}`}
   role="img" aria-label={layout.label ? 'Stamp lettering: ' + layout.label : undefined} aria-hidden={!layout.label}>
   {#if round}
-    <circle cx="0" cy="0" r={roundRadius} fill="none" stroke={ink} stroke-width={frameStroke} />
+    <circle cx="0" cy="0" r={doubleRing ? roundRadius - 5 : roundRadius} fill="none" stroke={ink} stroke-width={frameStroke} />
+    {#if doubleRing}<circle cx="0" cy="0" r="94" fill="none" stroke={ink} stroke-width="1.25" />{/if}
   {:else}
     <rect x={-rectWidth / 2} y={-rectHeight / 2} width={rectWidth} height={rectHeight} fill="none" stroke={ink} stroke-width={frameStroke} />
   {/if}

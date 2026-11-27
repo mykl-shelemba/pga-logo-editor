@@ -18,7 +18,7 @@ export const frameStroke = 1.67;
 const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const measureContext = document.createElement('canvas').getContext('2d')!;
 
-export function stampTextLayout(lettering: StampLettering, round: boolean) {
+export function stampTextLayout(lettering: StampLettering, round: boolean, radii: readonly [number, number] = [94, 104]) {
   const lines = ([lettering.top, lettering.bottom]).map((input) => {
     const text = input.trim().replace(/\s+/g, ' ');
     return lettering.uppercase ? text.toLocaleUpperCase('hr') : text;
@@ -27,7 +27,7 @@ export function stampTextLayout(lettering: StampLettering, round: boolean) {
   const runs = lines.flatMap((text, line) => {
     if (!text) return [];
     const upper = line === 0;
-    const radius = upper ? 94 : 104;
+    const radius = radii[upper ? 0 : 1];
     const maxWidth = round ? 2.34 * radius : rectWidth - 28;
     const graphemes = Array.from(segmenter.segment(text), ({ segment }) => segment);
     measureContext.font = `${lettering.weight} ${lettering.size}px "${lettering.font}", sans-serif`;

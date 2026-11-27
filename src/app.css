@@ -292,6 +292,8 @@ dialog::backdrop { background: #231b3c59; }
 .project-list button svg:last-child { margin-left: auto; }
 
 @media (max-width: 570px) {
+  .top-actions .brand-sheet-button { padding-inline: 6px; }
+  .brand-sheet-button span { display: none; }
   .top-actions .project-button { padding-inline: 6px; }
   .project-button span, .workspace-modes svg { display: none; }
   .workspace-modes { gap: 2px; }

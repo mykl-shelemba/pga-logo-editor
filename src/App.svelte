@@ -2,8 +2,9 @@
   import {
     ArrowDownToLine, Check, ChevronDown, ChevronRight, Contrast, Focus, Layers3,
     Maximize, Minus, PanelLeft, PanelRight, Plus, Redo2, RotateCcw, ScanLine, SplitSquareHorizontal,
-    FolderOpen, Grid2X2, Image, Settings2, Type, Undo2, X
+    FileText, FolderOpen, Grid2X2, Image, Settings2, Type, Undo2, X
   } from '@lucide/svelte';
+  import { tick } from 'svelte';
   import Button from './ui/Button.svelte';
   import Tabs from './ui/tabs.svelte';
   import TabsList from './ui/tabs-list.svelte';
@@ -15,7 +16,9 @@
   import MaterialLibrary from './MaterialLibrary.svelte';
   import MockupScene from './MockupScene.svelte';
   import MockupInspector from './MockupInspector.svelte';
-  import { companyName, type Wordmark } from './brand';
+  import BrandSheet from './BrandSheet.svelte';
+  import { companyName, loadBrandFont, textStyles, type Wordmark } from './brand';
+  import { initialStampLettering } from './stamp';
   import { originalPreset, presetGroups, type Preset } from './presets';
   import { dimensions } from './logo';
   import { exportMockup, restoreMockups, sceneImage, scenes, type Scene, type Mockup } from './mockups';
@@ -73,6 +76,9 @@
   let exporting = $state(false);
   let exportError = $state('');
   let status = $state('');
+  let printSheet = $state.raw<{ design: Design; name: string; colors: Palette['colors'] } | null>(null);
+  let preparingSheet = $state(false);
+  let previousTitle = '';
 
   const selectedNode = $derived(logoLayerById[selected]);
   const selectedFills = $derived(selectedNode.pathIds.map((id) => design.fills[id]));
@@ -265,6 +271,38 @@
     exportDialog.showModal();
   }
 
+  function finishPrint() {
+    if (!printSheet) return;
+    printSheet = null;
+    if (previousTitle) document.title = previousTitle;
+    previousTitle = '';
+  }
+
+  async function generateBrandSheet() {
+    if (preparingSheet) return;
+    preparingSheet = true;
+    const snapshot = design;
+    const colors = [0, 1, 2].map((index) => snapshot.fills[Object.keys(tone).find((id) => tone[id] === index)!].color) as Palette['colors'];
+    const title = activePalette?.name ?? activePreset ?? 'Custom artwork';
+    try {
+      await Promise.all([
+        loadBrandFont({ ...snapshot.wordmark, ...textStyles['Luxury Construction'], text: companyName, enabled: true }),
+        document.fonts.load(`${initialStampLettering.weight} 64px "${initialStampLettering.font}"`)
+      ]);
+      printSheet = { design: snapshot, name: title === 'Original SVG' ? 'Original' : title, colors };
+      await tick();
+      await Promise.all([...document.querySelectorAll<HTMLImageElement>('#pga-brand-sheet img')].map((image) => image.decode()));
+      if (!previousTitle) previousTitle = document.title;
+      document.title = `PGA Brand Sheet - ${printSheet.name}`;
+      window.print();
+    } catch {
+      finishPrint();
+      status = 'Could not prepare the brand sheet';
+    } finally {
+      preparingSheet = false;
+    }
+  }
+
   function reset() {
     commit(initial);
     zoom = 100;
@@ -344,7 +382,9 @@
   }
 </script>
 
-<svelte:window onkeydown={keyboard} />
+<svelte:window onkeydown={keyboard} onafterprint={finishPrint} />
+
+{#if printSheet}<BrandSheet {...printSheet} />{/if}
 
 <header class="topbar">
   <div class="brand">
@@ -359,6 +399,7 @@
       <Button size="icon" aria-label="Redo" title="Redo (Ctrl/⌘ Shift Z)" disabled={index === history.length - 1} onclick={() => moveHistory(1)}><Redo2 /></Button>
     </div>
     <Button class="reset-button" aria-label="Reset" title="Reset design" onclick={reset}><RotateCcw /><span>Reset</span></Button>
+    <Button variant="outline" class="brand-sheet-button" aria-label="Generate Brant" title="Generate brand sheet PDF" disabled={preparingSheet} onclick={generateBrandSheet}><FileText /><span>{preparingSheet ? 'Preparing…' : 'Generate Brant'}</span></Button>
     <Button variant="default" class="export-button" aria-label="Export" onclick={openExport}><ArrowDownToLine /><span class="export-label">Export</span><span class="export-chevron"><ChevronDown /></span></Button>
   </div>
 </header>
